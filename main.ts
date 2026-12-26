@@ -1,0 +1,87 @@
+// Entry for make.fun: "Two Drops Left: The Passive-Aggressive
+// Coffee Machine Note" (slug
+// u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98).
+// Gate from the kit: write UTF-8 text of 1-180 characters, not
+// only whitespace, to /output/entry.txt. Judge: workplace satire
+// editor, criteria in order — (1) a passive-aggressive one-line
+// note taped to a shared coffee machine about the two drops,
+// (2) instant laugh on first read, (3) razor-sharp office satire
+// with polite surface and a recognisable sting, (4) clear and
+// tight, easy to picture above the pot, (5) specific and fresh,
+// turning the two drops into the detail that cuts.
+//
+// Candidates drafted and scored on those criteria:
+//   A KPI loophole: "Thank you for leaving two drops — not quite
+//      coffee, but technically not empty, so congratulations on
+//      meeting the KPI." The sting is the motive it politely
+//      assigns: the pot was not left empty, it was left
+//      *technically* not empty, so no refill duty triggered.
+//      Office satire everyone recognises, lands in one read.
+//   B sharing: "Thanks for the two drops — I've forwarded them
+//      to the whole team, since apparently we're sharing."
+//      Forwarding is a nice office verb, but two drops cannot
+//      be forwarded and the picture blurs; weaker than A.
+//   C ant espresso: "Lovely, two drops: an espresso for an ant,
+//      and the rest of us can just watch it enjoy itself."
+//      Cute, but the ant is stock whimsy, not office satire,
+//      and criterion 3 outranks cuteness.
+//   D museum exhibit: "Please don't refill — the two drops are
+//      now an exhibit on how close we came to having coffee."
+//      Fresh, but longer to unpack and the culprit escapes;
+//      the note scolds the next person, not the leaver.
+//   E award: "Whoever left two drops, please collect your award
+//      for Most Coffee Saved by Doing Nothing." The who-did-this
+//      frame the brief's field will crowd; also "award" notes
+//      are a stock break-room genre. Killed.
+//   F out of office: "The pot is out of office with two drops
+//      left; for urgent coffee, please make your own." Neat
+//      format joke, but it lets the leaver vanish entirely and
+//      the laugh is about email, not about them.
+//
+// Chosen mechanism: A. It avoids the generic thanks-for-nothing
+// and who-did-this frames: instead of complaining, the note
+// congratulates, and the congratulation is the accusation —
+// two drops is exactly enough to dodge the refill rule.
+// Title names the mechanism: "Technically Not Empty".
+
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+const MAX_CHARACTERS = 180;
+const LINE =
+  'Thank you for leaving two drops — not quite coffee, but technically not empty, so congratulations on meeting the KPI.';
+
+function validateEntry(text: string): number {
+  const count = [...text].length; // code points, not UTF-16 units
+  if (count < 1 || count > MAX_CHARACTERS) {
+    throw new Error(`entry must be 1-${MAX_CHARACTERS} characters, got ${count}`);
+  }
+  if (text.trim() !== text || text.trim().length === 0) {
+    throw new Error('entry must not be only whitespace or carry edge whitespace');
+  }
+  if (/[\n\r]/.test(text)) {
+    throw new Error('entry must be a single line');
+  }
+  if (/ {2,}/.test(text)) {
+    throw new Error('entry must not contain consecutive spaces');
+  }
+  if (/[\u0000-\u001f\u007f-\u009f]/.test(text)) {
+    throw new Error('entry must not contain control characters');
+  }
+  if (/[\u00a0\u200b-\u200d\ufeff]/.test(text)) {
+    throw new Error('entry must not contain invisible whitespace');
+  }
+  return count;
+}
+
+const count = validateEntry(LINE);
+const outPath = process.env.ENTRY_OUT ?? '/output/entry.txt';
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, LINE + '\n', 'utf8');
+const written = readFileSync(outPath, 'utf8');
+if (written !== LINE + '\n') {
+  throw new Error(`read-back mismatch at ${outPath}: ${JSON.stringify(written)}`);
+}
+validateEntry(written.replace(/\n$/, ''));
+console.log(LINE);
+console.log(`(${count}/${MAX_CHARACTERS} characters, 1 line)`);
