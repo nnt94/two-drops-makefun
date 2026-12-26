@@ -71,9 +71,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
+// Revision 1 (v2): "exactly two drops" instead of plain "two
+// drops". The added word makes the amount feel measured —
+// minimal compliance performed on purpose — which sharpens
+// the accusation without raising the voice. It also sets up
+// the audit register of "KPI met" earlier in the sentence.
+// Cost is eight characters against a 180 limit; the line was
+// at 120, so clarity wins over brevity here.
 const MAX_CHARACTERS = 180;
 const LINE =
-  'Thanks for leaving two drops in the pot: technically not empty, so technically nobody has to make coffee. KPI met, team!';
+  'Thanks for leaving exactly two drops in the pot: technically not empty, so technically nobody has to make coffee. KPI met, team!';
 
 function validateEntry(text: string): number {
   // Count code points, not UTF-16 units, so the limit means
