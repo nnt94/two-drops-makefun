@@ -111,6 +111,21 @@ function validateEntry(text: string): number {
   if (!text.includes('two drops') || !text.includes('pot')) {
     throw new Error('entry must name the two drops in the pot');
   }
+  // Revision 2 (v2): guard the joke mechanism itself. The
+  // humour depends on "technically" appearing twice — first
+  // stating the loophole, then spending it — and on the audit
+  // sign-off at the end. If a future trim removes either, the
+  // program now fails loudly instead of shipping a flatter
+  // note that still passes the length gate.
+  const technicallyCount = text.split('technically').length - 1;
+  if (technicallyCount !== 2) {
+    throw new Error(
+      `entry needs exactly two "technically", got ${technicallyCount}`,
+    );
+  }
+  if (!text.endsWith('KPI met, team!')) {
+    throw new Error('entry must end with the KPI sign-off');
+  }
   return count;
 }
 
