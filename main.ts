@@ -47,9 +47,19 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
+// Revision 1 after v1 ran at 117/180: v1 explained the joke
+// ("not quite coffee, but... congratulations on meeting")
+// instead of letting it snap. Rebuilt around the repeated
+// "technically": the first one states the loophole, the second
+// spends it — nobody has to make coffee. That consequence was
+// only implied in v1; making it explicit is what a coworker
+// reading the note above an empty-feeling pot actually feels.
+// "KPI met, team!" replaces the longer congratulations clause
+// with break-room cheer, which is the polite surface criterion
+// 3 wants, and the whole line got shorter, not longer.
 const MAX_CHARACTERS = 180;
 const LINE =
-  'Thank you for leaving two drops — not quite coffee, but technically not empty, so congratulations on meeting the KPI.';
+  'Thanks for leaving two drops: technically not empty, so technically nobody has to make coffee. KPI met, team!';
 
 function validateEntry(text: string): number {
   const count = [...text].length; // code points, not UTF-16 units
