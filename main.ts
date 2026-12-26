@@ -57,9 +57,21 @@ import { dirname } from 'node:path';
 // "KPI met, team!" replaces the longer congratulations clause
 // with break-room cheer, which is the polite surface criterion
 // 3 wants, and the whole line got shorter, not longer.
+//
+// Revision 2: revision 1 said "leaving two drops" without saying
+// where, relying on the note's placement to supply the pot.
+// Criterion 1 is judged on the text alone, and a rival note
+// naming the pot reads more concretely taped above it, so
+// "in the pot" goes back in — eleven characters buying the
+// exact picture. Kept "Thanks" over "Thank you so much": the
+// extra gratitude reads sarcastic-first and blurs the polite
+// surface; the sting should arrive at "technically", not at
+// the greeting. Also added a self-check that the shipped line
+// still names the two drops and the pot, so a future edit
+// cannot silently drift off-brief.
 const MAX_CHARACTERS = 180;
 const LINE =
-  'Thanks for leaving two drops: technically not empty, so technically nobody has to make coffee. KPI met, team!';
+  'Thanks for leaving two drops in the pot: technically not empty, so technically nobody has to make coffee. KPI met, team!';
 
 function validateEntry(text: string): number {
   const count = [...text].length; // code points, not UTF-16 units
@@ -80,6 +92,9 @@ function validateEntry(text: string): number {
   }
   if (/[\u00a0\u200b-\u200d\ufeff]/.test(text)) {
     throw new Error('entry must not contain invisible whitespace');
+  }
+  if (!text.includes('two drops') || !text.includes('pot')) {
+    throw new Error('entry must name the two drops in the pot');
   }
   return count;
 }
